@@ -299,29 +299,33 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    if candidate_override:
-        candidate = Path(candidate_override)
-    else:
-        candidate = build_candidate_wheel(root, dist, python=python)
-    candidate_version = parse_wheel_version(candidate)
-    baseline_version, baseline_wheel = resolve_baseline_wheel(
-        candidate_version=candidate_version,
-        repo=repo,
-        token=token,
-        cache=cache,
-        baseline=baseline_override,
-    )
-    print(f"baseline: {baseline_version} ({baseline_wheel})")
-    print(f"candidate: {candidate_version} ({candidate})")
+    try:
+        if candidate_override:
+            candidate = Path(candidate_override)
+        else:
+            candidate = build_candidate_wheel(root, dist, python=python)
+        candidate_version = parse_wheel_version(candidate)
+        baseline_version, baseline_wheel = resolve_baseline_wheel(
+            candidate_version=candidate_version,
+            repo=repo,
+            token=token,
+            cache=cache,
+            baseline=baseline_override,
+        )
+        print(f"baseline: {baseline_version} ({baseline_wheel})")
+        print(f"candidate: {candidate_version} ({candidate})")
 
-    reset_ota_data_root(data_root, work=work)
-    report = prove_upgrade(
-        data_root=data_root,
-        baseline_wheel=baseline_wheel,
-        candidate_wheel=str(candidate.resolve()),
-        candidate_version=candidate_version,
-        python=python,
-    )
+        reset_ota_data_root(data_root, work=work)
+        report = prove_upgrade(
+            data_root=data_root,
+            baseline_wheel=baseline_wheel,
+            candidate_wheel=str(candidate.resolve()),
+            candidate_version=candidate_version,
+            python=python,
+        )
+    except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"ota emulate: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(report, indent=2))
     print("ota emulate: ok")
     return 0

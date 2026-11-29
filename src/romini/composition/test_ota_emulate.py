@@ -5,6 +5,7 @@ import pytest
 from romini.composition.ota_emulate import (
     choose_baseline,
     list_release_wheels,
+    main,
     ota_work_paths,
     parse_wheel_version,
     prove_upgrade,
@@ -117,6 +118,18 @@ def test_prove_upgrade_installs_candidate_over_baseline_and_keeps_library(
     assert (data / "library" / ".ota-emulate-keep").read_text() == "keep-me\n"
     assert any("0.75.0" in item for item in installed)
     assert any("0.76.0" in item for item in installed)
+
+
+def test_main_returns_failure_when_the_candidate_is_not_a_romini_wheel(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("ROMINI_OTA_CANDIDATE_WHEEL", str(tmp_path / "notes.txt"))
+    monkeypatch.setenv("ROMINI_OTA_WORK", str(tmp_path / "work"))
+
+    code = main([])
+
+    assert code == 1
+    assert "not a romini wheel" in capsys.readouterr().err
 
 
 def test_ota_emulate_script_points_at_the_module() -> None:

@@ -82,6 +82,7 @@ def remember_hidden_track(response: RedirectResponse, request: Request, path: st
         max_age=60 * 60 * 24 * 365,
         httponly=True,
         samesite="lax",
+        secure=request.url.scheme == "https",
         path="/",
     )
 

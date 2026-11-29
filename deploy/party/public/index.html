@@ -57,12 +57,16 @@
       img {
         width: min(22rem, 78vw);
         height: min(22rem, 78vw);
-        /* Keeps the circle inside a short screen. Ignored where svh is unsupported. */
-        width: min(22rem, 78vw, calc(100svh - 13rem));
-        height: min(22rem, 78vw, calc(100svh - 13rem));
         object-fit: cover;
         object-position: center;
         border-radius: 50%;
+      }
+      /* Short screens shrink the circle. Browsers without svh keep the rule above. */
+      @supports (height: 100svh) {
+        img {
+          width: min(22rem, 78vw, calc(100svh - 13rem));
+          height: min(22rem, 78vw, calc(100svh - 13rem));
+        }
       }
       h1 {
         margin: 1.15rem 0 0.4rem;

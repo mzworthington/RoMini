@@ -12,7 +12,7 @@
   var dragging = false;
 
   function clock(seconds) {
-    if (!isFinite(seconds) || seconds < 0) return "0:00";
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
     var whole = Math.floor(seconds);
     var minutes = Math.floor(whole / 60);
     var rest = whole % 60;
