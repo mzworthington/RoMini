@@ -78,3 +78,12 @@ test("cloudflare publishes the static page and not the demo container", () => {
     ["romini.party", "www.romini.party"],
   );
 });
+
+test("origin robots.txt lets retrieval agents read the landing page", () => {
+  const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8");
+  assert.match(robots, /User-agent:\s*\*\s*\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*Google-Extended\s*\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*ChatGPT-User\s*\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*GPTBot\s*\nDisallow:\s*\//);
+  assert.match(robots, /Sitemap:\s*https:\/\/romini\.party\//);
+});
