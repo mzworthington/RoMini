@@ -1,5 +1,5 @@
 {
-  "name": "romini-dashboard-client",
+  "name": "romini",
   "private": true,
   "type": "module",
   "scripts": {
