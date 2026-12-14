@@ -61,7 +61,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install mise
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
 
       - name: Bootstrap
         run: make bootstrap
@@ -107,7 +107,7 @@ jobs:
 
       - name: Install mise
         if: github.event.inputs.force_release == 'true' || steps.changes.outputs.release == 'true'
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
 
       - name: Bootstrap
         if: github.event.inputs.force_release == 'true' || steps.changes.outputs.release == 'true'
