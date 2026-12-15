@@ -23,16 +23,6 @@
         "matcher": "Shell"
       }
     ],
-    "sessionStart": [
-      {
-        "command": ".cursor/hooks/waykit-tdd-guard.sh"
-      }
-    ],
-    "beforeSubmitPrompt": [
-      {
-        "command": ".cursor/hooks/waykit-tdd-guard.sh"
-      }
-    ],
     "stop": [
       {
         "command": ".cursor/hooks/waykit-tdd-guard.sh",
