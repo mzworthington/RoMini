@@ -1,6 +1,16 @@
 default_install_hook_types: [pre-commit, pre-push, commit-msg]
 
 repos:
+  - repo: local
+    hooks:
+      - id: conventional-subject-first
+        name: conventional commit subject
+        entry: sh -c 'f=${WAYKIT_COMMIT_SUBJECT_FIRST:-$HOME/.agents/templates/git/commit-subject-first.sh}; if [ -f "$f" ]; then sh "$f"; fi'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.7
     hooks:
