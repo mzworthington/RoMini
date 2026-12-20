@@ -19,11 +19,36 @@ updates:
       prefix-development: 'chore'
       include: 'scope'
     groups:
-      uv-security:
+      uv-security-dev:
+        applies-to: 'security-updates'
+        patterns:
+          - 'build'
+          - 'httpx2'
+          - 'pre-commit'
+          - 'pytest'
+          - 'pytest-cov'
+          - 'python-semantic-release'
+          - 'ruff'
+          - 'playwright'
+      uv-security-prod:
         applies-to: 'security-updates'
         patterns:
           - '*'
-      uv-minor-patch:
+      uv-dev-minor-patch:
+        applies-to: 'version-updates'
+        patterns:
+          - 'build'
+          - 'httpx2'
+          - 'pre-commit'
+          - 'pytest'
+          - 'pytest-cov'
+          - 'python-semantic-release'
+          - 'ruff'
+          - 'playwright'
+        update-types:
+          - 'minor'
+          - 'patch'
+      uv-prod-minor-patch:
         applies-to: 'version-updates'
         patterns:
           - '*'
