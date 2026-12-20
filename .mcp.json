@@ -11,15 +11,12 @@
         "KIT_ROOT": "${userHome}/.agents"
       }
     },
-    "github": {
+    "context7": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-github"
-      ],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_PERSONAL_ACCESS_TOKEN}"
-      }
+        "@upstash/context7-mcp"
+      ]
     },
     "memory": {
       "command": "node",
@@ -33,12 +30,14 @@
         "MEMORY_FILE_PATH": "${userHome}/.agents/sync/mcp-memory.jsonl"
       }
     },
-    "sonarqube": {
-      "url": "https://api.sonarcloud.io/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:SONARQUBE_TOKEN}",
-        "SONARQUBE_ORG": "${env:SONARQUBE_ORG}"
-      }
+    "build-monitor": {
+      "url": "https://monitor.mzworthington.co.uk/mcp"
     }
-  }
+  },
+  "waykitServers": [
+    "kit-knowledge",
+    "context7",
+    "memory",
+    "build-monitor"
+  ]
 }
