@@ -230,7 +230,10 @@ __marimo__/
 
 # pytest junit (CI)
 junit/
-/.waykit
+.waykit/handover/
+.waykit/tdd-guard/
+.waykit/hooks/
+.waykit/loops-state.yaml
 
 # Local bedtime stories (keep the index)
 docs/stories/*
