@@ -44,6 +44,11 @@ jobs:
       - name: Party routes
         run: node --test deploy/party/src/landing.test.js
 
+      - name: Pipeline scripts
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+          python3 -m unittest discover -s deploy/party -p 'test_bake_posthog_config.py'
+
       - name: Summary
         if: always()
         run: |
