@@ -7,10 +7,8 @@ updates:
       day: 'sunday'
       time: '00:00'
     open-pull-requests-limit: 5
-    # Direct deps only. Transitive security fixes otherwise land as
-    # lockfile-only PRs (uv.lock with no pyproject.toml change).
-    allow:
-      - dependency-type: 'direct'
+    # Version updates stay on direct dependencies by default.
+    # Security updates also cover lockfile-declared transitive packages.
     # Raise the pyproject.toml floor even when the existing range already
     # allows the release, so the manifest moves with uv.lock.
     versioning-strategy: 'increase'
