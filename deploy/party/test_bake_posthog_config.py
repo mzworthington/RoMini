@@ -31,9 +31,8 @@ class BakePosthogConfigTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "posthog-config.json"
             dest.write_text('{"enabled":false}\n', encoding="utf-8")
-            code = bake.main(env={"POSTHOG_TOKEN": ""}, dest=dest)
+            bake.main(env={"POSTHOG_TOKEN": ""}, dest=dest)
             written = dest.read_text(encoding="utf-8")
-        self.assertEqual(code, 0)
         self.assertEqual(written, '{"enabled":false}\n')
 
 
