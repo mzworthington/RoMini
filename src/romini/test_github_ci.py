@@ -50,6 +50,9 @@ def test_party_deploy_fails_when_cloudflare_credentials_are_missing() -> None:
     assert "Skipping wrangler deploy" not in workflow
     assert "exit 1" in workflow
     assert "secrets.POSTHOG_TOKEN" in workflow
-    assert "public/posthog-config.json" in workflow
+    assert "python3 bake_posthog_config.py" in workflow
     assert "https://a.mzworthington.co.uk" in workflow
     assert "phc_" not in workflow
+    script = (ROOT / "deploy" / "party" / "bake_posthog_config.py").read_text()
+    assert "public/posthog-config.json" in script
+    assert "phc_" not in script
