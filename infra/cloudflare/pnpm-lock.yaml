@@ -11,15 +11,15 @@ overrides:
   brace-expansion@5: 5.1.6
   '@grpc/grpc-js': 1.14.6
   ip-address: '>=10.7.4'
-  js-yaml: 4.3.2
-  glob@>=9.0.0 <14.0.6: 15.0.3
-  glob: 15.0.3
-  minimatch: 11.0.25
-  minimatch@10: 11.0.25
-  minimatch@>=11.0.0 <11.0.25: 11.0.25
+  js-yaml: 4.3.3
+  glob@>=9.0.0 <14.0.6: 15.0.14
+  glob: 15.0.14
+  minimatch: 11.0.26
+  minimatch@10: 11.0.26
+  minimatch@>=11.0.0 <11.0.26: 11.0.26
   '@isaacs/nonrecursive-glob-match': '>=1.1.11'
   cross-spawn@>=7.0.0 <7.1.0: '>=7.1.0'
-  tar: 8.1.9
+  tar: 8.2.1
   semver@>=7.0.0 <7.8.6: '>=7.8.6'
 
 importers:
@@ -450,8 +450,8 @@ packages:
     resolution: {integrity: sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg==}
     engines: {node: '>=10'}
 
-  glob@15.0.3:
-    resolution: {integrity: sha512-jS0UFLp3y/7+mmgtCmiEx/MVMXZFkDZrXXBOKwRD12dDrFCH6LAu0m1Px+irJN2ZMkS6GDpl+SWNNbujFicajg==}
+  glob@15.0.14:
+    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
     engines: {node: 20 || >=22}
 
   google-protobuf@3.21.4:
@@ -522,8 +522,8 @@ packages:
     resolution: {integrity: sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==}
     engines: {node: '>=20'}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   json-parse-even-better-errors@5.0.0:
@@ -567,8 +567,8 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.25:
-    resolution: {integrity: sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==}
+  minimatch@11.0.26:
+    resolution: {integrity: sha512-WI2868MTC3bkfoY/6xWsokxhcQe6vELiVHGqdC2u2d1trdIbSk3+fX9gVBkY84RXBP1zVntpcqySanCH9LzhJA==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -683,8 +683,8 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
-  path-scurry@4.1.0:
-    resolution: {integrity: sha512-V/lmmLwmIUkQzwMR7vAvmTfFH6Pq3QLJryRRO7QSEH5ZpjxpWXA5hGVH1fVnUaT8q8qb1J08NGaaTu501JLRnA==}
+  path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
     engines: {node: 20 || >=22}
 
   picomatch@4.0.7:
@@ -806,8 +806,8 @@ packages:
     resolution: {integrity: sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA==}
     engines: {node: '>=6'}
 
-  tar@8.1.9:
-    resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
+  tar@8.2.1:
+    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
     engines: {node: '>=22'}
 
   tinyglobby@0.2.17:
@@ -939,7 +939,7 @@ snapshots:
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
       lru-cache: 11.5.3
-      minimatch: 11.0.25
+      minimatch: 11.0.26
       nopt: 9.0.0
       npm-install-checks: 8.0.0
       npm-package-arg: 13.0.2
@@ -982,8 +982,8 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.5
-      glob: 15.0.3
-      minimatch: 11.0.25
+      glob: 15.0.14
+      minimatch: 11.0.26
 
   '@npmcli/metavuln-calculator@9.0.3':
     dependencies:
@@ -1002,7 +1002,7 @@ snapshots:
   '@npmcli/package-json@7.0.5':
     dependencies:
       '@npmcli/git': 7.0.2
-      glob: 15.0.3
+      glob: 15.0.14
       hosted-git-info: 9.0.3
       json-parse-even-better-errors: 5.0.0
       proc-log: 6.1.0
@@ -1210,7 +1210,7 @@ snapshots:
       execa: 5.1.1
       google-protobuf: 3.21.4
       ini: 2.0.0
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       minimist: 1.2.8
       normalize-package-data: 6.0.2
       require-from-string: 2.0.2
@@ -1259,7 +1259,7 @@ snapshots:
   '@tufjs/models@4.1.0':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 11.0.25
+      minimatch: 11.0.26
 
   '@types/google-protobuf@3.15.12': {}
 
@@ -1301,7 +1301,7 @@ snapshots:
     dependencies:
       '@npmcli/fs': 5.0.0
       fs-minipass: 3.0.3
-      glob: 15.0.3
+      glob: 15.0.14
       lru-cache: 11.5.3
       minipass: 7.1.3
       minipass-collect: 2.0.1
@@ -1374,10 +1374,10 @@ snapshots:
 
   get-stream@6.0.1: {}
 
-  glob@15.0.3:
+  glob@15.0.14:
     dependencies:
-      minimatch: 11.0.25
-      path-scurry: 4.1.0
+      minimatch: 11.0.26
+      path-scurry: 4.1.8
 
   google-protobuf@3.21.4: {}
 
@@ -1416,7 +1416,7 @@ snapshots:
 
   ignore-walk@8.0.0:
     dependencies:
-      minimatch: 11.0.25
+      minimatch: 11.0.26
 
   import-in-the-middle@3.5.2:
     dependencies:
@@ -1438,7 +1438,7 @@ snapshots:
 
   isexe@4.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -1481,7 +1481,7 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
-  minimatch@11.0.25:
+  minimatch@11.0.26:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
@@ -1538,7 +1538,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.8.6
-      tar: 8.1.9
+      tar: 8.2.1
       tinyglobby: 0.2.17
       undici: 6.29.1
       which: 6.0.1
@@ -1623,7 +1623,7 @@ snapshots:
       proc-log: 6.1.0
       sigstore: 4.1.1
       ssri: 13.0.1
-      tar: 8.1.9
+      tar: 8.2.1
     transitivePeerDependencies:
       - supports-color
 
@@ -1635,7 +1635,7 @@ snapshots:
 
   path-key@3.1.1: {}
 
-  path-scurry@4.1.0: {}
+  path-scurry@4.1.8: {}
 
   picomatch@4.0.7: {}
 
@@ -1761,7 +1761,7 @@ snapshots:
 
   strip-final-newline@2.0.0: {}
 
-  tar@8.1.9: {}
+  tar@8.2.1: {}
 
   tinyglobby@0.2.17:
     dependencies:
