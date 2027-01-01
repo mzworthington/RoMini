@@ -11,18 +11,26 @@ minimumReleaseAgeExclude:
   - tar@7.5.24 || 8.0.0 || 8.0.2
 overrides:
   http-cache-semantics: ">=4.3.0"
-  postcss-selector-parser: ">=7.1.6"
+  # GHSA-67xj-gfww-g738: keep postcss-selector-parser >= 7.1.8.
+  postcss-selector-parser: "7.1.8"
   "undici@6": 6.29.1
-  brace-expansion@5: 5.0.12
-  "@grpc/grpc-js": 1.14.5
+  # minimatch >= 11.0.25 requires brace-expansion ^5.1.6.
+  brace-expansion@5: 5.1.6
+  # GHSA-f596-whhp-79r4: keep @grpc/grpc-js >= 1.14.6.
+  "@grpc/grpc-js": 1.14.6
   ip-address: ">=10.7.4"
   js-yaml: 4.3.2
-  # GHSA-3g3m-2fjr-6pw4 & ignore braceExpandMax: keep glob >= 14.0.6.
-  "glob@>=9.0.0 <14.0.6": '>=14.0.6'
-  # GHSA-g3hv-75wg-m249 & mergeRows / escape / cache: keep minimatch >= 11.0.8.
-  'minimatch@10': '>=11.0.8'
-  'minimatch@>=11.0.0 <11.0.8': '>=11.0.8'
+  # GHSA-3g3m-2fjr-6pw4, GHSA-c2rc-mfgr-7g6v: parents request glob ^13; keep glob 15.0.3.
+  "glob@>=9.0.0 <14.0.6": '15.0.3'
+  glob: '15.0.3'
+  # GHSA-g3hv-75wg-m249 & mergeRows / escape / cache: keep minimatch >= 11.0.25.
+  minimatch: '11.0.25'
+  'minimatch@10': '11.0.25'
+  'minimatch@>=11.0.0 <11.0.25': '11.0.25'
+  # GHSA-69rp-mmxg-f33g: keep @isaacs/nonrecursive-glob-match >= 1.1.11.
+  '@isaacs/nonrecursive-glob-match': '>=1.1.11'
   'cross-spawn@>=7.0.0 <7.1.0': '>=7.1.0'
-  'tar@<8.0.2': '>=8.0.2'
+  # GHSA-4fq2-59rh-c7cw: keep tar >= 8.1.9.
+  tar: '8.1.9'
   # GHSA-rfgr-cjwv-66j6: ReDoS in semver range parsing.
   'semver@>=7.0.0 <7.8.6': '>=7.8.6'
