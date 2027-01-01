@@ -146,7 +146,7 @@ flowchart TB
 
 ## 5. Over-the-wire updates
 
-gpio-style venv `python -m romini.composition.update` + timer ([ADR-0002](./ADRs/0002-github-release-wheel-ota.md)). Public repo; optional **PAT** in `/etc/romini/env`. `apply_update` skips while mpv IPC says a Track is playing. Force a check from SSH: [README — Update the player](../README.md#update-the-player). First install: `bin/install-pi`. Do not `git pull` the daemon.
+gpio-style venv `python -m romini.composition.update` + timer ([ADR-0002](./ADRs/0002-github-release-wheel-ota.md)). Public repo; optional **PAT** in `/etc/romini/env`. Automatic timer updates stay off unless `ROMINI_OTA_AUTO=true`. The dashboard and `--now` still run a check. `apply_update` skips while mpv IPC says a Track is playing. Force a check from SSH: [README — Update the player](../README.md#update-the-player). First install: `bin/install-pi`. Do not `git pull` the daemon.
 
 ## 6. Parent dashboard
 

@@ -119,6 +119,117 @@ def test_update_cli_applies_github_release_when_idle() -> None:
     assert installed == ["https://example.test/romini.whl"]
 
 
+def test_update_main_does_not_fetch_a_release_when_automatic_ota_is_off(monkeypatch, tmp_path) -> None:
+    from romini.composition.update import main as update_main
+    from romini.composition.update import plain_update_status
+
+    fetched: list[str] = []
+    status = tmp_path / "update-check.json"
+
+    def urlopen(request, timeout: int = 30):
+        fetched.append("github")
+        raise AssertionError("automatic OTA must not contact GitHub when it is off")
+
+    monkeypatch.delenv("ROMINI_OTA_AUTO", raising=False)
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
+    monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(status))
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+
+    try:
+        update_main()
+    except SystemExit as exc:
+        assert exc.code == 0
+
+    assert fetched == []
+    spoken = plain_update_status(status)
+    assert spoken.startswith("Last checked ")
+    assert "Automatic updates are off" in spoken
+
+
+def test_update_main_still_checks_when_a_manual_request_is_waiting(monkeypatch, tmp_path) -> None:
+    from romini.composition.update import main as update_main
+
+    checked: list[str] = []
+    request = tmp_path / "ota-now"
+    request.write_text("now\n")
+
+    def urlopen(request_obj, timeout: int = 30):
+        class Resp:
+            def read(self) -> bytes:
+                return (
+                    b'{"tag_name":"v0.2.0","assets":[{"name":"romini-0.2.0-py3-none-any.whl",'
+                    b'"browser_download_url":"https://example.test/romini.whl"}]}'
+                )
+
+            def __enter__(self) -> object:
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        return Resp()
+
+    monkeypatch.delenv("ROMINI_OTA_AUTO", raising=False)
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
+    monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(tmp_path / "update-check.json"))
+    monkeypatch.setattr("romini.composition.update.run_cli", lambda **kwargs: checked.append("checked") or "current")
+    monkeypatch.setattr(
+        "romini.composition.update.subprocess.run",
+        lambda *args, **kwargs: type("Proc", (), {"returncode": 0})(),
+    )
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+
+    try:
+        update_main()
+    except SystemExit as exc:
+        assert exc.code == 0
+
+    assert checked == ["checked"]
+    assert not request.exists()
+
+
+def test_update_main_still_checks_when_started_with_now(monkeypatch, tmp_path) -> None:
+    import sys
+
+    from romini.composition.update import main as update_main
+
+    checked: list[str] = []
+
+    def urlopen(request, timeout: int = 30):
+        class Resp:
+            def read(self) -> bytes:
+                return (
+                    b'{"tag_name":"v0.2.0","assets":[{"name":"romini-0.2.0-py3-none-any.whl",'
+                    b'"browser_download_url":"https://example.test/romini.whl"}]}'
+                )
+
+            def __enter__(self) -> object:
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        return Resp()
+
+    monkeypatch.delenv("ROMINI_OTA_AUTO", raising=False)
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
+    monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(tmp_path / "update-check.json"))
+    monkeypatch.setattr(sys, "argv", ["romini.composition.update", "--now"])
+    monkeypatch.setattr("romini.composition.update.run_cli", lambda **kwargs: checked.append("checked") or "current")
+    monkeypatch.setattr(
+        "romini.composition.update.subprocess.run",
+        lambda *args, **kwargs: type("Proc", (), {"returncode": 0})(),
+    )
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+
+    try:
+        update_main()
+    except SystemExit as exc:
+        assert exc.code == 0
+
+    assert checked == ["checked"]
+
+
 def test_update_main_skips_when_mpv_is_playing(monkeypatch) -> None:
     from romini.composition.pi import MpvIpcStatus
     from romini.composition.update import main as update_main
@@ -151,6 +262,7 @@ def test_update_main_skips_when_mpv_is_playing(monkeypatch) -> None:
 
         return Resp()
 
+    monkeypatch.setenv("ROMINI_OTA_AUTO", "true")
     monkeypatch.setenv("ROMINI_PIP", "/bin/false")
     monkeypatch.setattr(
         "romini.composition.update.run_cli",
@@ -188,6 +300,7 @@ def test_update_main_records_a_skip_in_plain_language(monkeypatch, tmp_path) -> 
 
         return Resp()
 
+    monkeypatch.setenv("ROMINI_OTA_AUTO", "true")
     monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(status))
     monkeypatch.setattr("romini.composition.update.run_cli", lambda **kwargs: "skipped")
     monkeypatch.setattr("urllib.request.urlopen", urlopen)
@@ -230,6 +343,7 @@ def test_update_main_reboots_when_an_idle_check_adds_the_audio_overlay(monkeypat
 
         return Proc()
 
+    monkeypatch.setenv("ROMINI_OTA_AUTO", "true")
     monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(tmp_path / "update-check.json"))
     monkeypatch.setattr("romini.composition.update.run_cli", lambda **kwargs: "current")
     monkeypatch.setattr("romini.composition.update.subprocess.run", run)
@@ -293,6 +407,7 @@ def test_update_main_records_the_check_when_install_fails(monkeypatch, tmp_path)
     def fail(**kwargs: object) -> str:
         raise RuntimeError("pip install failed")
 
+    monkeypatch.setenv("ROMINI_OTA_AUTO", "true")
     monkeypatch.setenv("ROMINI_UPDATE_STATUS", str(status))
     monkeypatch.setattr("romini.composition.update.run_cli", fail)
     monkeypatch.setattr("urllib.request.urlopen", urlopen)

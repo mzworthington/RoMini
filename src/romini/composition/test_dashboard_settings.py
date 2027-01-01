@@ -697,7 +697,7 @@ def test_dashboard_hardware_shows_when_the_update_check_skipped(tmp_path: Path) 
     assert "Last checked 22 September 2026 at 10:04." in html
     assert "skipped the install because a story was playing" in html
     assert "Story was playing" in html
-    assert "romini-update.timer" in html
+    assert "ROMINI_OTA_AUTO" in html
     assert "systemctl" not in html
     assert 'action="/update"' not in html
 
@@ -720,7 +720,7 @@ def test_dashboard_settings_shows_the_firmware_update_center(tmp_path: Path) -> 
     assert "mzworthington/RoMini" in center
     assert "Last Check Timer" in center
     assert "22 September 2026 at 03:15" in center
-    assert "romini-update.timer" in center
+    assert "ROMINI_OTA_AUTO" in center
     assert "Check for Updates Now" in center
     assert "Recent Installation Ledger" in center
     assert "The player is already up to date." in center
@@ -749,10 +749,10 @@ def test_dashboard_firmware_center_shows_the_update_and_refresh_icons() -> None:
     html = TestClient(create_dashboard(storage=FakeStorage(free_bytes=1024))).get("/settings").text
     center = html.split('id="firmware-update"', 1)[1].split("</section>", 1)[0]
     head = center.split("<h2", 1)[0]
-    check = center.split("Check for Updates Now", 1)[0]
+    button = center.split("<button", 1)[1].split("Check for Updates Now", 1)[0]
 
     assert 'class="firmware-mark"' in head
-    assert 'class="refresh-mark"' in check
+    assert 'class="refresh-mark"' in button
 
 
 def test_dashboard_check_for_updates_starts_the_updater() -> None:
@@ -770,6 +770,8 @@ def test_dashboard_check_for_updates_starts_the_updater() -> None:
     html = client.get("/settings").text
 
     assert 'action="/system/update"' in html
+    update_form = html.split('id="firmware-update"', 1)[1].split("</form>", 1)[0]
+    assert "confirm(" in update_form
     response = client.post("/system/update", follow_redirects=False)
 
     assert response.status_code == 303
@@ -815,6 +817,7 @@ def test_pi_update_check_records_a_failure_when_sudo_refuses(tmp_path: Path, mon
             return Result()
         return real_run(cmd, check=check, **kwargs)
 
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
     monkeypatch.setattr("romini.composition.dashboard.power.subprocess.run", run)
     client = TestClient(
         create_dashboard(
@@ -830,7 +833,23 @@ def test_pi_update_check_records_a_failure_when_sudo_refuses(tmp_path: Path, mon
     assert "Checking" not in html.split('id="firmware-update"', 1)[1].split("</section>", 1)[0]
 
 
-def test_pi_update_check_starts_the_nightly_service(monkeypatch) -> None:
+def test_pi_update_check_leaves_a_manual_ota_request(monkeypatch, tmp_path: Path) -> None:
+    from romini.composition.dashboard.power import LocalUpdate
+
+    class Result:
+        returncode = 0
+
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
+    monkeypatch.setattr(
+        "romini.composition.dashboard.power.subprocess.run",
+        lambda cmd, check=False: Result(),
+    )
+    LocalUpdate(profile="pi").check()
+
+    assert (tmp_path / "ota-now").is_file()
+
+
+def test_pi_update_check_starts_the_nightly_service(monkeypatch, tmp_path: Path) -> None:
     from romini.composition.dashboard.power import LocalUpdate
 
     calls: list[list[str]] = []
@@ -842,6 +861,7 @@ def test_pi_update_check_starts_the_nightly_service(monkeypatch) -> None:
         calls.append(cmd)
         return Result()
 
+    monkeypatch.setenv("ROMINI_DATA", str(tmp_path))
     monkeypatch.setattr("romini.composition.dashboard.power.subprocess.run", run)
     LocalUpdate(profile="pi").check()
 

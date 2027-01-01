@@ -35,6 +35,7 @@ flowchart LR
 | `ROMINI_HTTP_PORT` | Sim injectors only. Unset = no sim HTTP | unset |
 | `GITHUB_TOKEN` | PAT for Releases (OTA). Never in git | unset |
 | `GITHUB_REPO` | Releases repo | `mzworthington/RoMini` |
+| `ROMINI_OTA_AUTO` | Automatic timer updates. `true` turns them on | unset / false |
 
 `romini-core` on `sim` reads **stdin first**. Dashboard and sim HTTP start **after stdin closes** (EOF or `quit`). For a long-running laptop daemon, close stdin (`</dev/null`).
 
@@ -273,7 +274,7 @@ That `chown`s `/var/lib/romini` to the SSH user, `pip install`s the latest `romi
 
 Optional PAT in `/etc/romini/env` (`GITHUB_TOKEN`, `GITHUB_REPO`) for Releases API rate limits. `chmod 600`.
 
-OTA **skips** while mpv reports playing (`$RUNTIME_DIRECTORY/mpv.sock` or `~/.romini/mpv.sock`, `pause == false`). Force a check: [README — Update the player](../README.md#update-the-player) (`sudo systemctl start romini-update.service`).
+Automatic OTA stays off unless `ROMINI_OTA_AUTO=true` in `/etc/romini/env`. The timer still fires and exits without installing. Force one update from the dashboard (it asks you to confirm) or [README — Update the player](../README.md#update-the-player) (`python -m romini.composition.update --now`). OTA **skips** while mpv reports playing (`$RUNTIME_DIRECTORY/mpv.sock` or `~/.romini/mpv.sock`, `pause == false`).
 
 #### Leave a previous clone behind
 

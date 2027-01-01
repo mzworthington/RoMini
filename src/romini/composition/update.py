@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 import traceback
 import urllib.request
 from collections.abc import Callable
@@ -13,6 +14,18 @@ from romini.composition.pi import MpvIpcStatus
 
 class Playing(Protocol):
     def is_playing(self) -> bool: ...
+
+
+def automatic_ota_enabled() -> bool:
+    return os.environ.get("ROMINI_OTA_AUTO", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def take_manual_ota_request(root: Path) -> bool:
+    request = root / "ota-now"
+    if not request.is_file():
+        return False
+    request.unlink()
+    return True
 
 
 def latest_release(payload: dict) -> tuple[str, str]:
@@ -40,6 +53,7 @@ def describe_update_center(path: Path | None, *, channel: str = "mzworthington/R
             "updated": ("Installed", "ok"),
             "failed": ("Check failed", "warn"),
             "checking": ("Checking", "idle"),
+            "held": ("Automatic updates off", "idle"),
         }
         if when and result in labels and detail.startswith("Last checked"):
             label, tone = labels[result]
@@ -64,6 +78,7 @@ def plain_update_status(path: Path | None) -> str:
         "updated": "It installed a newer player.",
         "failed": "The update did not finish.",
         "checking": "A check is running.",
+        "held": "Automatic updates are off.",
     }.get(str(record.get("result") or ""))
     if not when or phrase is None:
         return "The box has not checked for an update yet."
@@ -127,6 +142,12 @@ def main() -> int:
     configured = os.environ.get("ROMINI_UPDATE_STATUS")
     status = Path(configured) if configured else root / "update-check.json"
     result = "failed"
+    manual = take_manual_ota_request(root) or "--now" in sys.argv
+    if not automatic_ota_enabled() and not manual:
+        result = "held"
+        if status.parent.is_dir():
+            record_update_check(status, result, datetime.now())
+        raise SystemExit(0)
     try:
         repo = os.environ.get("GITHUB_REPO", "mzworthington/RoMini")
         token = os.environ.get("GITHUB_TOKEN", "")

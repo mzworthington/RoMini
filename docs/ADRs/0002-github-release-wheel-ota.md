@@ -36,6 +36,7 @@ Chosen option: "**Option A**", because it is proven on gpio, ships the updater *
 * A broken wheel can break the next OTA until you `pip install` a previous Release asset by hand.
 * Mitigation: CI `ota-upgrade` runs `bin/ota-emulate` (venv with last older Release → candidate wheel + import smoke) before semantic-release. Not a QEMU/SD soak.
 * Follow-up: skip install while playing is implemented (`apply_update` + `MpvIpcStatus`). Re-run provision and recopy `/etc` when unit files change.
+* Automatic timer updates stay off unless `ROMINI_OTA_AUTO=true`. The dashboard asks before a manual check; SSH uses `python -m romini.composition.update --now`.
 
 ## Architecture sketch
 

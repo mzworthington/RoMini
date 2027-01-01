@@ -42,19 +42,19 @@ Use a **Raspberry Pi 4** with Lite OS, house Wi-Fi and SSH. The player is a GitH
 
 ## Update the player
 
-The box installs the latest **GitHub Release** wheel into `/var/lib/romini/install/venv`. The timer runs 5 minutes after boot and at **03:15**. Laptop commits are not on the box until that Release exists. Do not `git pull` — there is no repo on the Pi.
+The box installs the latest **GitHub Release** wheel into `/var/lib/romini/install/venv`. Automatic updates stay **off** unless `ROMINI_OTA_AUTO=true` in `/etc/romini/env`. The timer still runs 5 minutes after boot and at **03:15**, and exits without installing while that flag is off. Laptop commits are not on the box until that Release exists. Do not `git pull` — there is no repo on the Pi.
 
-Force it now (SSH, nothing playing).
+Force one update from Settings → **Check for Updates Now** (the page asks you to confirm), or SSH with nothing playing:
 
 ```bash
-sudo systemctl start romini-update.service
+sudo /var/lib/romini/install/venv/bin/python -m romini.composition.update --now
 sudo journalctl -u romini-update.service -n 50 --no-pager
 /var/lib/romini/install/venv/bin/pip show romini
 ```
 
-Same updater: `sudo /var/lib/romini/install/venv/bin/python -m romini.composition.update`. It **skips while** a Track is playing (mpv `pause == false`). Lift the figure first.
+The updater **skips while** a Track is playing (mpv `pause == false`). Lift the figure first.
 
-Optional PAT if GitHub rate-limits you: `GITHUB_TOKEN` and `GITHUB_REPO` in `/etc/romini/env` (`chmod 600`).
+Optional PAT if GitHub rate-limits you: `GITHUB_TOKEN` and `GITHUB_REPO` in `/etc/romini/env` (`chmod 600`). To turn automatic updates back on, add `ROMINI_OTA_AUTO=true` to that file.
 
 ## Laptop (`sim`)
 

@@ -1,4 +1,6 @@
+import os
 import subprocess
+from pathlib import Path
 from typing import Protocol
 
 
@@ -46,9 +48,13 @@ class LocalUpdate:
     def check(self) -> None:
         if self._profile != "pi":
             return
+        request = Path(os.environ.get("ROMINI_DATA", "/var/lib/romini")) / "ota-now"
+        request.parent.mkdir(parents=True, exist_ok=True)
+        request.write_text("now\n")
         completed = subprocess.run(
             ["sudo", "-n", "systemctl", "start", "--no-block", "romini-update.service"],
             check=False,
         )
         if completed.returncode != 0:
+            request.unlink(missing_ok=True)
             raise OSError("romini-update did not start")

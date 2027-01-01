@@ -156,9 +156,9 @@ sudo nmtui</pre>
 </div>
 </dl>
 <div class="firmware-row">
-<p class="hint">Automatic nightly checks scheduled via <code>romini-update.timer</code></p>
+<p class="hint">Automatic updates stay off unless <code>ROMINI_OTA_AUTO</code> is true. Check for Updates Now still works.</p>
 {% if can_update %}
-<form action="/system/update" method="post"><button type="submit"><svg class="refresh-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5M20 4v5h-5"/></svg>Check for Updates Now</button></form>
+<form action="/system/update" method="post" onsubmit="return confirm('Install a newer player if GitHub has one? Stories stop while the box updates.')"><button type="submit"><svg class="refresh-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5M20 4v5h-5"/></svg>Check for Updates Now</button></form>
 {% else %}
 <button type="button" disabled><svg class="refresh-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5M20 4v5h-5"/></svg>Check for Updates Now</button>
 {% endif %}
